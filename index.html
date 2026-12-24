@@ -107,7 +107,20 @@ footer{background:#060505;border-top:1px solid var(--borde);padding:26px 0;font-
 .anim .trazo{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s .35s cubic-bezier(.6,0,.2,1)}
 .anim .ver .trazo{clip-path:inset(0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.foto-hernan img{filter:url(#detalle-hernan) brightness(1.08) contrast(1.035)}
+header h1{font-size:clamp(22px,7.5vw,48px)}
+header p{max-width:45ch;text-wrap:pretty}
+#m{margin-bottom:48px}
+.ig{padding:8px 16px;font-size:16px}
+@media(max-width:650px){header{padding:18px 0 25px;gap:14px}header .logo{width:132px;height:auto}header p{font-size:16px}.ig{width:100%}}
+.contactos{display:grid;gap:10px;margin-top:22px}
+.contactos .ig{margin:0;gap:9px;padding:10px 8px;text-align:center;text-wrap:balance}
+.contactos svg{flex:none;width:21px;height:21px}
+.contactos .social{background:#100e0b;border:1px solid var(--oro);color:var(--oro)}
+.contactos .social:hover{background:#30240e}
+.contactos a:focus-visible{outline:3px solid white;outline-offset:3px}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="detalle-hernan" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="0.9" edgeMode="duplicate" result="suave"/><feComposite in="SourceGraphic" in2="suave" operator="arithmetic" k2="1.38" k3="-0.38"/></filter></defs></svg>
 <div class="fondo" aria-hidden="true">
  <div class="atras" data-p=".02"><i></i></div><div class="luz"></div>
  <div class="guardian" data-p=".05"><picture><source media="(max-width:799px)" srcset="dragon-movil.webp"><img src="dragon.webp" width="887" height="1774" alt="" decoding="async"></picture></div>
@@ -117,14 +130,14 @@ footer{background:#060505;border-top:1px solid var(--borde);padding:26px 0;font-
 
 <header class="ancho">
  <img class="logo rev" src="logo.webp" width="630" height="640" alt="Logo de Profes Líder Recoleta: máscara de oni con una mancuerna">
- <div class="rev"><h1><span>TU META,</span><span class="oro">NUESTRO COMPROMISO.</span></h1><i class="trazo" aria-hidden="true"></i>
- <p>Conoce al equipo de profesores de Líder Recoleta. Estamos aquí para acompañarte en cada entrenamiento, sin importar tu nivel de experiencia.</p></div>
+ <div class="rev"><h1><span>ENTRENAMIENTO</span><span class="oro">PERSONALIZADO</span></h1><i class="trazo" aria-hidden="true"></i>
+ <p>Elige a tu profe y consulta por valores y horarios de sesiones individuales en Líder Recoleta.</p></div>
 </header>
 
 <nav id="f" class="ancho" aria-label="Filtrar por especialidad"></nav>
 <main id="m" class="ancho"></main>
 
-<section class="dudas ancho rev"><h2>¿Dudas con tu rutina?</h2><i class="trazo" aria-hidden="true"></i><p>Acércate a un profe en sala y cuéntale tu objetivo, cuánto llevas entrenando y si tienes alguna lesión. Con eso te puede orientar mejor.</p></section>
+
 <footer><p class="ancho">Página independiente creada por el equipo de profesores de Líder Recoleta. No corresponde a un sitio web oficial de Smart Fit.</p></footer>
 
 <script>{
@@ -132,13 +145,15 @@ footer{background:#060505;border-top:1px solid var(--borde);padding:26px 0;font-
    id: nombre corto; con él se ajusta el encuadre en el CSS (.foto-id)
    ig: usuario de Instagram sin @ (vacío = sin botón) · esp: nombres de la lista ESPECIALIDADES */
 const PROFES=[
- {id:'hernan',nombre:'Hernán Torres',cargo:'Profesor de sala',foto:'hernan.webp',ig:'hernanman_fit99',
-  frase:'Mi objetivo es ayudarte a entrenar con confianza, mejorar tu técnica y alcanzar tus metas, sin importar tu nivel de experiencia. Todos empezamos desde cero.',
-  exp:'Aproximadamente 2 años como profesor de sala.',
-  esp:['Hipertrofia','Fuerza','Principiantes','Pérdida de grasa']}
+ {id:'hernan',nombre:'Hernán Torres',cargo:'Entrenador personal',foto:'hernan.jpg',ig:'hernanman_fit99',wa:'56999200854',mensaje:'¡Hola, Hernán! 👋 Encontré tu perfil en el QR de Líder Recoleta y me gustaría conocer tus planes de entrenamiento personalizado, valores y disponibilidad.',
+  frase:'¿Quieres ganar fuerza o masa muscular? Entrenemos juntos para mejorar tu técnica y avanzar a tu ritmo, aunque estés partiendo de cero.',
+  exp:'Aproximadamente 2 años como profesor de sala. He trabajado con adultos mayores y con personas que retoman el entrenamiento tras una lesión o una cirugía.',
+  esp:['Hipertrofia','Fuerza','Principiantes','Pérdida de grasa','Adultos mayores','Vuelta al ejercicio']}
 ];
 /* Íconos: Lucide (licencia ISC) */
 const ESPECIALIDADES={
+ 'Adultos mayores':['Fuerza y equilibrio para las actividades del día a día.','<circle cx="12" cy="4" r="2"/><path d="M3 8l9 2 9-2M12 10v5l-5 6m5-6 5 6"/>'],
+ 'Vuelta al ejercicio':['Retorno gradual tras una lesión o cirugía, según las indicaciones de tu equipo de salud.','<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M9 13h6m-3-3v6"/>'],
  'Hipertrofia':['Desarrollo de masa muscular.','<path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/>'],
  'Fuerza':['Técnica y progresión de cargas.','<path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/>'],
  'Principiantes':['Acompañamiento desde cero.','<path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/>'],
@@ -162,7 +177,10 @@ const tarjeta=(p,i)=>`<article class="rev" style="--d:${(i%2)*.12}s">
  <div class="datos"><div><h2>${e(p.nombre)}</h2><p class="cargo">${e(p.cargo)}</p>
  ${p.frase?`<blockquote><p>«${e(p.frase.replace(/\.$/,''))}».</p></blockquote>`:''}
  ${p.exp?`<p class="exp"><b>Experiencia:</b> ${e(p.exp)}</p>`:''}
- ${p.ig?`<a class="ig" href="https://www.instagram.com/${encodeURIComponent(p.ig)}/" target="_blank" rel="noopener" aria-label="¡Conversemos! Instagram de ${e(p.nombre)}, @${e(p.ig)}">${IG}¡Conversemos!</a>`:''}</div>
+ <div class="contactos">
+ ${p.wa?`<a class="ig wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${p.wa}?text=${encodeURIComponent(p.mensaje)}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3.5 17A10 10 0 1 1 7 20.6L2 22Z"/><path fill="currentColor" stroke="none" d="M7 6q-2 2 0 6t7 6q4 1 4-3l-3.5-2-1.5 1.6q-3-1.6-4-4L10.5 9 9 6Z"/></svg>Consultar planes por WhatsApp</a>`:''}
+ ${p.ig?`<a class="ig social" href="https://www.instagram.com/${encodeURIComponent(p.ig)}/" target="_blank" rel="noopener noreferrer">${IG}Conoce mi trabajo en Instagram</a>`:''}
+ </div></div>
  <div><h3>Especialidades</h3><ul class="esp">${p.esp.map((x,k)=>{const[d,ic]=ESPECIALIDADES[x]||['',''];return`<li class="rev" style="--d:${.1+k*.1}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><b>${e(x)}</b><span>${e(d)}</span></li>`}).join('')}</ul></div></div></article>`;
 const dibujar=()=>{
  f.innerHTML=PROFES.length>1?['Todos',...todas].map(x=>`<button aria-pressed="${x===sel}" data-x="${e(x)}">${e(x)}</button>`).join(''):'';
