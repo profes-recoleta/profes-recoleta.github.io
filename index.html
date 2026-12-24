@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Profes de Líder Recoleta</title>
+<meta name="claude:search" content="Directorio de profesores de un gimnasio en Recoleta. Muestra la foto, la presentación, la experiencia y las especialidades de cada profe, con un filtro por especialidad. Fondo azul intenso con detalles amarillos; se abre desde un código QR.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Conoce a los profes de la sede y en qué se especializa cada uno.">
+<meta property="og:title" content="Conoce a los profes de Líder Recoleta">
+<meta property="og:description" content="Quiénes somos y en qué se especializa cada uno.">
+<meta property="og:image" content="https://profes-recoleta.github.io/hernan.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;115,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--b:#1230d8;--n:#070b24;--y:#ffc21a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--b);color:#fff;font:17px/1.5 Archivo,Arial,sans-serif}
+.top,header,main,.ayuda,footer{padding:32px max(20px,calc((100vw - 1080px)/2))}
+.top{background:var(--n);padding-block:14px;display:flex;align-items:center;gap:12px;font-weight:600}
+.top svg{width:42px;flex:none}
+h1,h2,.ayuda h2{font-weight:800;font-stretch:115%;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(36px,8vw,52px);margin:0 0 10px}
+p{margin:0;max-width:60ch}
+#f{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#f:empty{display:none}
+button,.ig{font:600 16px/1.2 Archivo,Arial,sans-serif;min-height:48px;padding:0 18px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;cursor:pointer}
+button[aria-pressed=true],.ig{background:var(--y);border-color:var(--y);color:var(--n)}
+.ig{display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-top:20px}.ig svg{width:22px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{padding-top:0;display:grid;gap:28px}
+article{background:var(--n);border-radius:10px;overflow:hidden}
+article>img{display:block;width:100%;aspect-ratio:2.4;object-fit:cover}
+.d{padding:26px 22px;display:grid;gap:28px}
+article h2{font-size:34px;margin:0 0 4px}
+.c{color:var(--y);font-weight:600;margin-bottom:14px}
+.exp{margin-top:16px;font-weight:600}
+h3{font-size:20px;margin:0 0 6px}
+dl{margin:0}dl div{padding:12px 0;border-top:1px solid #ffffff2e}
+dt{font-weight:600;color:var(--y)}dd{margin:0}
+.ayuda{background:var(--y);color:var(--n)}.ayuda h2{font-size:30px;margin:0 0 10px}
+footer{background:var(--n);font-size:15px}
+@media(min-width:760px){.d{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:36px}}
+</style></head><body>
+<div class="top"><svg viewBox="0 0 48 24" fill="#ffc21a" aria-hidden="true"><rect x="14" y="10" width="20" height="4"/><rect x="8" y="2" width="6" height="20" rx="2"/><rect x="34" y="2" width="6" height="20" rx="2"/><rect x="2" y="6" width="5" height="12" rx="2"/><rect x="41" y="6" width="5" height="12" rx="2"/></svg><span>Equipo de profes, Líder Recoleta</span></div>
+<header><h1>Conoce a los profes</h1><p>Quiénes somos y en qué se especializa cada uno en SmartFit Líder Recoleta.</p><nav id="f" aria-label="Filtrar por especialidad"></nav></header>
+<main id="m"></main>
+<section class="ayuda"><h2>¿Dudas con tu rutina?</h2><p>Acércate a un profe en sala y cuéntale tu objetivo, cuánto llevas entrenando y si tienes alguna lesión. Con eso te puede orientar mejor.</p></section>
+<footer><p>Página hecha por los profes; no es un sitio oficial de la cadena.</p></footer>
+<script>{
+// Un registro por profe. ig: usuario de Instagram sin @ (vacío = sin botón).
+const profes=[
+ {nombre:'Hernán Torres',cargo:'Profesor de sala',foto:'hernan.jpg',ig:'hernanman_fit99',
+  bio:'Te ayudo a ganar músculo y fuerza, aunque estés partiendo de cero.',
+  exp:'Unos 2 años como profe en SmartFit',
+  esp:['Hipertrofia','Fuerza','Principiantes','Bajar grasa']}
+];
+const que={
+ 'Hipertrofia':'Rutinas para ganar masa muscular.',
+ 'Fuerza':'Técnica y progresión para levantar más peso.',
+ 'Principiantes':'Primeros pasos en máquinas y peso libre.',
+ 'Bajar grasa':'Entrenamiento para bajar grasa cuidando el músculo.'
+};
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=document.getElementById('f'),m=document.getElementById('m');let sel='Todos';
+const all=[...new Set(profes.flatMap(p=>p.esp))];
+const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg>';
+const draw=()=>{
+ f.innerHTML=profes.length>1?['Todos',...all].map(x=>`<button aria-pressed="${x===sel}" data-x="${e(x)}">${e(x)}</button>`).join(''):'';
+ m.innerHTML=profes.filter(p=>sel==='Todos'||p.esp.includes(sel)).map(p=>`<article><img src="${e(p.foto)}" alt="Foto de ${e(p.nombre)}"><div class="d"><div><h2>${e(p.nombre)}</h2><p class="c">${e(p.cargo)}</p><p>${e(p.bio)}</p>${p.exp?`<p class="exp">${e(p.exp)}</p>`:''}${p.ig?`<a class="ig" href="https://www.instagram.com/${encodeURIComponent(p.ig)}/" target="_blank" rel="noopener">${cam}Instagram: @${e(p.ig)}</a>`:''}</div><div><h3>Especialidades</h3><dl>${p.esp.map(x=>`<div><dt>${e(x)}</dt><dd>${e(que[x]||'')}</dd></div>`).join('')}</dl></div></div></article>`).join('')};
+f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){sel=b.dataset.x;draw()}});
+draw();
+}</script></body></html>
