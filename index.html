@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Profes de Líder Recoleta</title>
-<meta name="claude:search" content="Página de presentación de los profesores de un gimnasio en Recoleta. Muestra foto, objetivo, experiencia, especialidades e Instagram de cada profe, con filtro por especialidad. Estética japonesa en negro y dorado, con una máscara de oni como logo, humo dorado y pinceladas.">
+<meta name="claude:search" content="Página de presentación de los profesores de un gimnasio en Recoleta. Muestra foto, objetivo, experiencia, especialidades e Instagram de cada profe, con filtro por especialidad. Estética japonesa en negro y dorado, con una máscara de oni como logo y un dragón dorado que flota entre humo y cenizas luminosas en el fondo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Conoce al equipo de profesores de Líder Recoleta y en qué se especializa cada uno.">
 <meta name="theme-color" content="#0a0908">
@@ -21,10 +21,28 @@ p{margin:0;text-wrap:pretty}
 :focus-visible{outline:3px solid var(--blanco);outline-offset:3px}
 .ancho{width:min(980px,100% - 40px);margin-inline:auto}
 
-/* Fondo: humo dorado + partículas */
-.humo{position:fixed;inset:-12%;z-index:-2;background:url(humo.webp) 50% 0/cover;animation:humo 48s ease-in-out infinite alternate;opacity:.8}
-@keyframes humo{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
-#particulas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* FONDO (independiente del contenido): humo 4K > luz > dragón > bruma > partículas.
+   --dragon: opacidad del dragón · --alto: su altura · --der: distancia al borde derecho */
+.fondo{--dragon:.5;--alto:80vh;--der:max(8px,calc((100vw - 980px)/4 - 20vh));position:fixed;inset:0;z-index:-1;overflow:hidden;background:#070605;pointer-events:none}
+.fondo>div{position:absolute;inset:0}
+.fondo i{position:absolute;display:block}
+.atras i{inset:-7%;background:url(humo-hd.webp) 100% 50%/cover;animation:atras 70s ease-in-out infinite alternate}
+.luz{inset:0;background:radial-gradient(46vh 58vh at calc(100% - var(--der) - 20vh) 44%,#f7b21c38,transparent 72%);animation:luz 13s ease-in-out infinite alternate}
+.guardian img{position:absolute;right:var(--der);top:10vh;height:var(--alto);width:auto;opacity:var(--dragon);animation:emerge 4.5s ease-out,flota 19s ease-in-out infinite alternate}
+.b1 i,.b2 i{inset:-9%;background-size:100% 100%}
+.b1 i{background-image:url(bruma-1.webp);animation:b1 43s ease-in-out infinite alternate}
+.b2 i{background-image:url(bruma-2.webp);animation:b2 59s ease-in-out infinite alternate}
+#particulas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes atras{to{transform:translate3d(-2.5%,2%,0) scale(1.05)}}
+@keyframes luz{0%{opacity:.45}55%{opacity:1}100%{opacity:.65}}
+@keyframes emerge{from{opacity:.15}}
+@keyframes flota{from{transform:translate3d(0,-9px,0) rotate(-.5deg)}to{transform:translate3d(-7px,11px,0) rotate(.7deg)}}
+@keyframes b1{0%{transform:translate3d(3%,2%,0) scale(1);opacity:.8}50%{opacity:1}100%{transform:translate3d(-4%,-3%,0) scale(1.09) rotate(1.2deg);opacity:.7}}
+@keyframes b2{0%{transform:translate3d(-4%,1%,0) scale(1.08);opacity:.55}100%{transform:translate3d(4%,-2%,0) scale(1) rotate(-1deg);opacity:.95}}
+@media(min-width:1800px),(min-width:1100px) and (min-resolution:1.5dppx){.atras i{background-image:url(humo-4k.webp)}}
+@media(max-width:1239px){.fondo{--dragon:.36;--der:-7vh}}
+@media(max-width:799px){.fondo{--dragon:.32;--alto:60vh;--der:-7vw}.guardian img{top:37vh}.luz{background:radial-gradient(60vw 40vh at 78% 62%,#f7b21c24,transparent 72%)}.atras i{background-image:url(humo-movil.webp)}.b1 i,.b2 i{inset:-9% -9% -9% -90%}}
+@media(max-width:799px){.b2{display:none}}
 
 /* Encabezado */
 header{padding:44px 0 56px;display:grid;gap:26px;justify-items:center;text-align:center}
@@ -90,7 +108,12 @@ footer{background:#060505;border-top:1px solid var(--borde);padding:26px 0;font-
 .anim .ver .trazo{clip-path:inset(0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="humo" aria-hidden="true"></div><canvas id="particulas" aria-hidden="true"></canvas>
+<div class="fondo" aria-hidden="true">
+ <div class="atras" data-p=".02"><i></i></div><div class="luz"></div>
+ <div class="guardian" data-p=".05"><picture><source media="(max-width:799px)" srcset="dragon-movil.webp"><img src="dragon.webp" width="887" height="1774" alt="" decoding="async"></picture></div>
+ <div class="b1" data-p=".09"><i></i></div><div class="b2" data-p=".13"><i></i></div>
+ <canvas id="particulas"></canvas>
+</div>
 
 <header class="ancho">
  <img class="logo rev" src="logo.webp" width="630" height="640" alt="Logo de Profes Líder Recoleta: máscara de oni con una mancuerna">
@@ -147,12 +170,15 @@ const dibujar=()=>{
 f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){sel=b.dataset.x;dibujar();[...f.children].find(x=>x.dataset.x===sel)?.focus()}});
 dibujar();
 
-/* Partículas doradas: pocas, lentas y en pausa si la pestaña no se ve */
-const cv=document.getElementById('particulas'),c=cv.getContext('2d');let W,H,ps=[],id=0,ult=0;
+/* FONDO: cenizas doradas y parallax. Se pausa si la pestaña no se ve */
+const cv=document.getElementById('particulas'),c=cv.getContext('2d'),capas=[...document.querySelectorAll('[data-p]')];let W,H,ps=[],id=0,ult=0,sy=scrollY;
+const brillo=document.createElement('canvas');brillo.width=brillo.height=64;{const b=brillo.getContext('2d'),g=b.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff3cf');g.addColorStop(.14,'#ffd36b');g.addColorStop(.34,'#f7b21c55');g.addColorStop(1,'#f7b21c00');b.fillStyle=g;b.fillRect(0,0,64,64)}
 const medir=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);
- const n=Math.min(34,Math.round(W/32)+8);while(ps.length<n)ps.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.5,v:.006+Math.random()*.012,f:Math.random()*6.3});ps.length=n};
-const pintar=t=>{c.clearRect(0,0,W,H);c.fillStyle='#ffc94d';for(const p of ps){c.globalAlpha=.18+.32*(.5+.5*Math.sin(t*.0008+p.f));c.beginPath();c.arc((p.x+Math.sin(t*.00015+p.f)*.015)*W,p.y*H,p.r,0,6.3);c.fill()}};
-const paso=t=>{id=requestAnimationFrame(paso);if(t-ult<33)return;const d=Math.min(t-ult,100)/1000;ult=t;for(const p of ps){p.y-=p.v*d;if(p.y<-.02){p.y=1.02;p.x=Math.random()}}pintar(t)};
+ const n=W<800?24:Math.min(64,Math.round(W/26));while(ps.length<n){const z=Math.random()**2.2;ps.push({x:Math.random(),y:Math.random(),r:2+z*8,v:.006+z*.02+Math.random()*.006,l:.25+Math.random()*.6,k:.0005+Math.random()*.0012,f:Math.random()*6.3})}ps.length=n};
+const pintar=t=>{c.clearRect(0,0,W,H);for(const p of ps){c.globalAlpha=p.l*(.45+.55*Math.sin(t*p.k+p.f)**2);const x=(p.x+Math.sin(t*.00016+p.f)*.018)*W;c.drawImage(brillo,x-p.r,p.y*H-p.r,p.r*2,p.r*2)}};
+const paso=t=>{id=requestAnimationFrame(paso);
+ const s=scrollY-sy;if(Math.abs(s)>.3){sy+=s*.09;for(const x of capas)x.style.transform=`translate3d(0,${(-Math.min(sy,900)*x.dataset.p).toFixed(2)}px,0)`}
+ if(t-ult<33)return;const d=Math.min(t-ult,100)/1000;ult=t;for(const p of ps){p.y-=p.v*d;if(p.y<-.02){p.y=1.02;p.x=Math.random()}}pintar(t)};
 const marcha=()=>{cancelAnimationFrame(id);if(quieto.matches)pintar(0);else if(!document.hidden)id=requestAnimationFrame(paso)};
 medir();marcha();
 addEventListener('resize',()=>{medir();if(quieto.matches)pintar(0)});
